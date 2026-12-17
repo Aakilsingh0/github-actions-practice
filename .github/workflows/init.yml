@@ -13,24 +13,28 @@ jobs:
       - name: clone the code
         # run: echo "cloning the code"
         uses: actions/checkout@v7
+      # Step 2: Setup PHP
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+  # build:
+  #   needs: [code]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: docker on build
+  #       run: echo "run on docker"
 
-  build:
-    needs: [code]
-    runs-on: ubuntu-latest
-    steps:
-      - name: docker on build
-        run: echo "run on docker"
+  # test:
+  #   needs: [build]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: running test case
+  #       run: echo "Testing the apps"
 
-  test:
-    needs: [build]
-    runs-on: ubuntu-latest
-    steps:
-      - name: running test case
-        run: echo "Testing the apps"
-
-  deploy:
-    needs: [build,test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: deploy on the machine
-        run: echo "Deploying the apps"
+  # deploy:
+  #   needs: [build,test]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: deploy on the machine
+  #       run: echo "Deploying the apps"
