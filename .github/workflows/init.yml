@@ -1,0 +1,36 @@
+
+name: Auto Linter
+
+on:
+  # workflow_dispatch:
+  push: 
+    paths: "*.php"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the code
+        # run: echo "cloning the code"
+        uses: actions/checkout@v7
+
+  build:
+    needs: [code]
+    runs-on: ubuntu-latest
+    steps:
+      - name: docker on build
+        run: echo "run on docker"
+
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: running test case
+        run: echo "Testing the apps"
+
+  deploy:
+    needs: [build,test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy on the machine
+        run: echo "Deploying the apps"
